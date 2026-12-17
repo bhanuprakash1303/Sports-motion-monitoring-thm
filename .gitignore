@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / local tooling (never commit secrets)
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Node / frontend build
+node_modules/
+frontend/react-dashboard/dist/
+*.tsbuildinfo
+
+# Data policy: only the small recorded iPhone sample datasets are committed.
+# Everything else under data/ is locally generated (Arduino sessions, mock
+# data, ad-hoc HTTP-push test recordings) and stays on your machine.
+data/raw/*
+!data/raw/iphone/
+data/processed/*
+!data/processed/dataset_*/
+data/sessions/*
+data/features/*
+data/experiments/*
+data/annotations/*
+data/datasets/demo_session.json
+
+# Model artifacts
+*.pkl
+
+# Personal / duplicate documents that should not be published
+250312_Declaration of Independence_EN_V1.pdf
+*.zip
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Presentation notes inside raw export folders
+Ex_data/**/*.pdf

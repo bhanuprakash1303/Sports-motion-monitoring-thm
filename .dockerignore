@@ -1,0 +1,33 @@
+# Backend image build context (docker-compose.yml: build.context ".")
+.git
+.venv
+venv
+**/.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Data is bind-mounted at runtime, never baked into the image
+data
+Ex_data
+
+# Frontend is built by its own Dockerfile
+frontend
+docs
+notebooks
+tests
+firmware
+Thm_kit
+*.md
+*.pdf
+*.zip
+.vscode
+.idea
+.DS_Store
+.env
+.env.*
+!.env.example

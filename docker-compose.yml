@@ -1,0 +1,61 @@
+# One command starts everything:
+#
+#   docker compose up --build
+#
+#   Frontend (Nginx + built React app): http://localhost:8080
+#   Backend  (FastAPI):                 http://localhost:8000
+#   API docs (Swagger UI):              http://localhost:8000/api/v1/docs
+#
+# The browser only talks to the frontend container; Nginx proxies /api/*,
+# /ws/* and /media/* to the backend. The Arduino and iPhone are external
+# devices: they POST directly to the backend on the HOST's LAN IP
+# (http://<host-LAN-IP>:8000), never "localhost" -- see docs/GETTING_STARTED.md.
+#
+# There is intentionally no authentication (local research demo only; see
+# README "Security statement").
+#
+# ./data is bind-mounted so recordings survive container rebuilds.
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./configs:/app/configs:ro
+      # Pre-generated report figures served at /media/figures
+      - ./docs/results/figures:/app/docs/results/figures:ro
+    # A .env file is optional -- every setting has a default.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      API_HOST: 0.0.0.0
+      API_PORT: 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend/react-dashboard
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped

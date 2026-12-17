@@ -1,0 +1,11 @@
+[project]
+name = "sports-motion-monitoring"
+version = "0.1.0"
+description = "Inertial-sensor based monitoring of body motion in sports -- multi-IMU acquisition and processing skeleton."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["backend*"]
